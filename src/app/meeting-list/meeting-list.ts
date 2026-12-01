@@ -334,6 +334,7 @@ export class MeetingList implements OnInit {
     }
 
     const clientId = Number(meeting.clientId);
+    const meetingId = Number(meeting.id);
     const meetingDate = new Date(meeting.date).toISOString().slice(0, 10);// Confirm this property in meeting.interface.ts
 
     if (!clientId || !meetingDate) {
@@ -348,7 +349,7 @@ export class MeetingList implements OnInit {
     this.uploadingMeeting.set(true);
 
     this.meetingsService
-      .uploadMeetingAudio(clientId, meetingDate, file)
+      .uploadMeetingAudio(clientId, meetingId, meetingDate, file)
       .pipe(
         finalize(() => {
           this.uploadingMeeting.set(false);

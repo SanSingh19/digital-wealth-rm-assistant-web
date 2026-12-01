@@ -48,6 +48,7 @@ export class MeetingsService {
 
   uploadMeetingAudio(
     clientId: number,
+    meetingId: number,
     meetingDate: string,
     file: File
   ): Observable<unknown> {
@@ -61,6 +62,7 @@ export class MeetingsService {
       {
         params: {
           clientId: clientId.toString(),
+          meetingId: meetingId.toString(),
           meetingDate: meetingDate
         }
       }
