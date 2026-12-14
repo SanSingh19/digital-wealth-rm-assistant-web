@@ -1,5 +1,5 @@
 <!-- Collapsed State -->
-<div *ngIf="!isOpen" class="copilot-card" style="background-color:ghostwhite;margin-top: 22px;">
+<div *ngIf="!isOpen" class="copilot-card">
   <div class="copilot-info">
     <div class="icon">🤖</div>
     <div>
@@ -26,21 +26,77 @@
 
   <!-- Chat Window -->
   <div class="chat-window" #chatContainer>
-    <div *ngFor="let msg of messages"
-         [ngClass]="msg.role === 'user' ? 'user-msg' : 'ai-msg'">
-      {{ msg.text }}
-    </div>
+    <ng-container *ngFor="let msg of messages; trackBy: trackByIndex">
+
+      <!-- a normal turn -->
+      <div
+        *ngIf="!msg.action"
+        [ngClass]="msg.role === 'user' ? 'user-msg' : 'ai-msg'"
+        [class.refusal-msg]="msg.kind === 'refusal'"
+        [class.error-msg]="msg.kind === 'error'">
+        {{ msg.text }}
+      </div>
+
+      <!-- the confirmation card: nothing has happened yet -->
+      <div *ngIf="msg.action" class="action-card">
+        <div class="action-title">
+          {{ msg.action.tool === 'schedule_meeting' ? 'Confirm meeting' : 'Confirm preference change' }}
+        </div>
+
+        <div class="action-summary">
+          {{ msg.action.summary }}
+        </div>
+
+        <table class="action-fields" *ngIf="msg.action.fields">
+          <tr *ngFor="let kv of msg.action.fields | keyvalue">
+            <td class="k">{{ label(kv.key) }}</td>
+            <td class="v">
+              {{ kv.value && kv.value.min !== undefined
+              ? (kv.value.min + '-' + kv.value.max)
+              : kv.value }}
+            </td>
+          </tr>
+        </table>
+
+        <div class="action-warning" *ngFor="let w of msg.action.warnings">
+          {{ w }}
+        </div>
+
+        <div class="action-row" *ngIf="msg.actionState === 'pending'">
+          <button class="confirm-btn" (click)="confirmAction(msg)">Confirm</button>
+          <button class="ghost-btn" (click)="cancelAction(msg)">Cancel</button>
+          <span class="ttl">expires in {{ msg.action.expiresInSeconds || 300 }}s</span>
+        </div>
+
+        <div class="action-state" *ngIf="msg.actionState === 'working'">
+          Working...
+        </div>
+
+        <div
+          class="action-outcome"
+          *ngIf="msg.outcome"
+          [class.ok]="msg.actionState === 'done'"
+          [class.bad]="msg.actionState === 'failed'">
+          {{ msg.outcome }}
+        </div>
+
+        <div class="action-detail" *ngFor="let d of msg.details">
+          {{ d }}
+        </div>
+      </div>
+    </ng-container>
 
     <!-- Typing indicator -->
     <div *ngIf="isTyping" class="typing">
-      <span></span><span></span><span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
   </div>
 
   <!-- Suggested Questions -->
   <div class="suggestions">
-    <button *ngFor="let q of suggestions"
-            (click)="sendMessage(q)">
+    <button *ngFor="let q of suggestions" (click)="sendMessage(q)">
       {{ q }}
     </button>
   </div>
@@ -50,12 +106,11 @@
     <input
       [(ngModel)]="inputText"
       (keydown.enter)="sendMessage()"
-      placeholder="Ask about the portfolio, recommendations..."
+      placeholder="Ask about the portfolio, or ask me to book a meeting..."
     />
 
     <button (click)="sendMessage()" [disabled]="!inputText.trim()">
       Send
     </button>
   </div>
-
 </div>

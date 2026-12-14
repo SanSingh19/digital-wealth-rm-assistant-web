@@ -5,7 +5,8 @@
   padding: 16px;
   border: 1px solid #e5e7eb;
   border-radius: 10px;
-  background: #fff;
+  background: ghostwhite;
+  margin-top: 22px;
 
   .copilot-info {
     display: flex;
@@ -54,7 +55,7 @@
   }
 
   .chat-window {
-    height: 300px;
+    height: 340px;
     overflow-y: auto;
     padding: 16px;
     display: flex;
@@ -69,6 +70,7 @@
     padding: 10px;
     border-radius: 12px;
     max-width: 80%;
+    white-space: pre-wrap;
   }
 
   .ai-msg {
@@ -78,6 +80,130 @@
     padding: 10px;
     border-radius: 12px;
     max-width: 80%;
+    white-space: pre-wrap;
+  }
+
+  // a refusal is not a normal answer: it is the guardrail speaking
+  .refusal-msg {
+    background: #fdf2f1;
+    border-left: 3px solid #b3261e;
+    color: #7a1c16;
+  }
+
+  .error-msg {
+    background: #fff8e6;
+    border-left: 3px solid #8a5a00;
+    color: #6b4600;
+  }
+
+  // the confirmation card
+  .action-card {
+    align-self: stretch;
+    border: 1px solid #cfe0ff;
+    background: #f7fbff;
+    border-radius: 12px;
+    padding: 12px 14px;
+
+    .action-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1963ff;
+      margin-bottom: 6px;
+    }
+
+    .action-summary {
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .action-fields {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+
+      td {
+        padding: 4px 6px;
+        border-bottom: 1px solid #e7eefb;
+        vertical-align: top;
+      }
+
+      .k {
+        color: #5b6472;
+        width: 40%;
+        text-transform: capitalize;
+      }
+
+      .v {
+        color: #111827;
+        word-break: break-word;
+      }
+    }
+
+    .action-warning {
+      background: #fff8e6;
+      border-left: 3px solid #8a5a00;
+      color: #8a5a00;
+      padding: 6px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+
+      .confirm-btn {
+        background: #1963ff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-weight: 600;
+      }
+
+      .ghost-btn {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 6px 14px;
+      }
+
+      .ttl {
+        font-size: 11px;
+        color: #6b7280;
+      }
+    }
+
+    .action-state {
+      font-size: 12px;
+      color: #5b6472;
+    }
+
+    .action-outcome {
+      font-size: 12px;
+      margin-top: 6px;
+
+      &.ok {
+        color: #0f7b45;
+      }
+
+      &.bad {
+        color: #b3261e;
+      }
+    }
+
+    .action-detail {
+      font-size: 11px;
+      color: #5b6472;
+      margin-top: 4px;
+    }
   }
 
   .typing {
@@ -92,8 +218,13 @@
       animation: bounce 1s infinite;
     }
 
-    span:nth-child(2) { animation-delay: 0.2s; }
-    span:nth-child(3) { animation-delay: 0.4s; }
+    span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
   }
 
   .suggestions {
@@ -135,6 +266,12 @@
 }
 
 @keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
 }

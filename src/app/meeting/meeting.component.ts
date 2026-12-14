@@ -18,6 +18,7 @@ import { AiTalkingPointsComponent } from './ai-talking-points/ai-talking-points.
 import { AiCopilotComponent } from './ai-copilot/ai-copilot.component';
 import {Meetings} from '../interfaces/meeting.interface';
 import {MeetingsListService} from '../services/meetings-list.service';
+import { ClientInfo } from '../interfaces/client.interface';
 
 @Component({
   selector: 'app-meeting',
@@ -48,6 +49,9 @@ export class MeetingComponent implements OnInit {
   clientUniqueId = signal<string | null>(null);
   relationshipManagerId = signal<string | null>(null);
   briefId = signal<number | null>(null);
+
+  selectedClientCode = signal<string>('');
+  selectedClientName = signal<string>('');
 
   constructor(
     private router: Router,
@@ -154,5 +158,12 @@ export class MeetingComponent implements OnInit {
     }).catch(error => {
       console.error('Failed to export meeting PDF:', error);
     });
+  }
+
+  OnClientLoaded(client: ClientInfo): void {
+    this.selectedClientCode.set(client.clientId);
+    this.selectedClientName.set(client.name);
+
+    console.log('Selected client:', client.clientId, client.name);
   }
 }
