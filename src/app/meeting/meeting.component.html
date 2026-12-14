@@ -35,7 +35,7 @@
   <div class="meeting-content">
 <app-meeting-details [clientId]="clientUniqueId()" [rmId]="relationshipManagerId()"> </app-meeting-details>
 <app-overview [clientId]="clientUniqueId()"> </app-overview>
-<app-client-profile [clientId]="clientUniqueId()" (clientLoaded)="onClientLoaded(client: $event)"> </app-client-profile>
+<app-client-profile [clientId]="clientUniqueId()" (clientLoaded)="OnClientLoaded($event)"> </app-client-profile>
 <app-performance [clientId]="clientUniqueId()" [rmId]="relationshipManagerId()"> </app-performance>
   <app-summary-from-last-meeting
     [briefId]="briefId()"
