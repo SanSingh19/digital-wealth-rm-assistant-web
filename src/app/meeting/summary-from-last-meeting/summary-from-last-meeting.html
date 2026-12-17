@@ -80,6 +80,38 @@
         {{ summary.clientQuestions }}
       </p>
 
+      <p class="card-heading-desc">
+        <span class="card-heading-content-desc">Action Items:</span>
+        {{ summary.actionItems }}
+      </p>
+      <button
+        type="button"
+        class="update-actions-btn"
+        [disabled]="
+          summary.id == null ||
+          isUpdatingActions() ||
+          isConfirmingActions() ||
+          isActionsUpdated()
+        "
+        (click)="updateMeetingSummaryActions()">
+
+        {{
+        isUpdatingActions()
+        ? 'Analyzing Actions...'
+        : isActionsUpdated()
+        ? 'Actions Updated'
+        : 'Update Actions'
+        }}
+
+      </button>
+
+      <p *ngIf="updateActionsError()" class="update-actions-error">
+        {{ updateActionsError() }}
+      </p>
+
+
+
+
       <p *ngIf="summary.isApproved" class="approval-status">
         Approved by RM
         <span *ngIf="summary.approvedDatetime">
@@ -94,4 +126,206 @@
     </div>
 
   </div>
+</div>
+<!-- Meeting Actions Popup -->
+<div
+  *ngIf="showActionsPopup()"
+  class="actions-popup-overlay">
+
+  <div
+    class="actions-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="actions-popup-title">
+
+    <!-- Header -->
+    <div class="actions-popup-header">
+
+      <h3 id="actions-popup-title">
+        Review Meeting Actions
+      </h3>
+
+      <button
+        type="button"
+        class="actions-popup-close"
+        [disabled]="isConfirmingActions()"
+        (click)="cancelMeetingActions()">
+        &times;
+      </button>
+
+    </div>
+
+    <!-- Body -->
+    <div class="actions-popup-body">
+
+      <p
+        *ngIf="updateActionsMessage()"
+        class="update-actions-success">
+        {{ updateActionsMessage() }}
+      </p>
+
+      <p
+        *ngIf="updateActionsError()"
+        class="update-actions-error">
+        {{ updateActionsError() }}
+      </p>
+
+      <!-- Proposed Actions -->
+      <div
+        *ngFor="let action of actionProposals()"
+        class="meeting-action-item">
+
+        <label
+          *ngIf="
+            action.status === 'PENDING_CONFIRMATION' ||
+            action.status === 'PENDING_REVIEW'
+          ">
+
+          <input
+            type="checkbox"
+            [checked]="isActionSelected(action.actionIndex)"
+            [disabled]="isConfirmingActions() || isActionsUpdated()"
+            (change)="toggleActionSelection(
+              action.actionIndex,
+              $any($event.target).checked
+            )"
+          />
+
+          Select Action
+
+        </label>
+
+        <p>
+          <strong>Action:</strong>
+          {{ action.sourceText }}
+        </p>
+
+        <p>
+          <strong>Type:</strong>
+          {{
+          action.tool === 'update_preferences'
+          ? 'Update Preferences'
+          : action.tool === 'schedule_meeting'
+          ? 'Schedule Meeting'
+          : 'Other'
+          }}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          {{ action.status }}
+        </p>
+
+        <!-- Action Details -->
+        <ng-container *ngIf="action.proposal as proposal">
+
+          <div *ngIf="action.tool === 'update_preferences'">
+
+            <p>
+              <strong>Security Type:</strong>
+              {{ proposal.security_type }}
+            </p>
+
+            <p>
+              <strong>New Bandwidth:</strong>
+              {{ proposal.min }}% - {{ proposal.max }}%
+            </p>
+
+          </div>
+
+          <div *ngIf="action.tool === 'schedule_meeting'">
+
+            <p>
+              <strong>Meeting:</strong>
+              {{ proposal.title }}
+            </p>
+
+            <p>
+              <strong>Date and Time:</strong>
+              {{ proposal.starts_at }}
+            </p>
+
+            <p>
+              <strong>Platform:</strong>
+              {{ proposal.platform }}
+            </p>
+
+          </div>
+
+        </ng-container>
+
+        <p *ngIf="action.missingFields?.length">
+          <strong>Missing Details:</strong>
+          {{ action.missingFields?.join(', ') }}
+        </p>
+
+        <p
+          *ngIf="action.error"
+          class="update-actions-error">
+          {{ action.error }}
+        </p>
+
+      </div>
+
+      <!-- Execution Results -->
+      <div
+        *ngIf="actionsExecutionResults().length > 0"
+        class="meeting-actions-results">
+
+        <h4>Execution Results</h4>
+
+        <p
+          *ngFor="let result of actionsExecutionResults()"
+          [class.action-success]="result.ok"
+          [class.action-error]="!result.ok">
+
+          {{ result.ok ? 'Success:' : 'Failed:' }}
+          {{ result.text }}
+
+        </p>
+
+      </div>
+
+      <p *ngIf="actionsExecutionMessage()">
+        {{ actionsExecutionMessage() }}
+      </p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="actions-popup-footer">
+
+      <button
+        type="button"
+        class="cancel-actions-btn"
+        [disabled]="isConfirmingActions()"
+        (click)="cancelMeetingActions()">
+
+        {{ isActionsUpdated() ? 'Close' : 'Cancel' }}
+
+      </button>
+
+      <button
+        *ngIf="hasConfirmableActions() && !isActionsUpdated()"
+        type="button"
+        class="update-actions-btn"
+        [disabled]="
+          isConfirmingActions() ||
+          isUpdatingActions() ||
+          selectedActionIndexes().length === 0
+        "
+        (click)="confirmMeetingActions()">
+
+        {{
+        isConfirmingActions()
+        ? 'Executing Actions...'
+        : 'Confirm Actions'
+        }}
+
+      </button>
+
+    </div>
+
+  </div>
+
 </div>

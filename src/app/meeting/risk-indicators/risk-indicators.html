@@ -1,4 +1,4 @@
-<div class="outer-box" style="background-color:ghostwhite">
+<div class="outer-box" style="background-color:ghostwhite;margin-top:-225px">
     <div class="card anim-up">
       <div class="card-header">
         <h3 class="card-title-desc">Risk Indicators</h3>
@@ -7,16 +7,16 @@
       <div class="riskIndicatorData" *ngIf="riskData(); else loading">
         <div class="riskIndicatorDesc">
             <span class="riskIndicatorItemLabel">
-                Concentration Risk: 
+                Concentration Risk:
             </span>
             <span class="riskIndicatorItemValue">
                 {{ riskData().concentrationRisk }}
             </span>
-           
+
         </div>
         <div class="riskIndicatorDesc">
           <span class="riskIndicatorItemLabel">
-                Sharpe Ratio: 
+                Sharpe Ratio:
             </span>
             <span class="riskIndicatorItemValue">
                 {{ riskData().sharpeRatio }}
@@ -24,7 +24,7 @@
         </div>
         <div class="riskIndicatorDesc">
             <span class="riskIndicatorItemLabel">
-                VaR (95%): 
+                VaR (95%):
             </span>
             <span class="riskIndicatorItemValue">
                 {{ riskData().valueAtRisk }}
@@ -32,7 +32,7 @@
         </div>
         <div class="riskIndicatorDesc">
             <span class="riskIndicatorItemLabel">
-                Max Drawdown (12M): 
+                Max Drawdown (12M):
             </span>
             <span class="riskIndicatorItemValue">
                 {{ riskData().maxDrawdown }}

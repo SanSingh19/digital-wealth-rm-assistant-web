@@ -13,7 +13,9 @@ import {
   LastTransactions,
   MarketOutlookInfo,
   PersonalAspect,
-  RiskIndicator
+  RiskIndicator,
+  MeetingActionsResponse,
+  MeetingActionsConfirmResponse
 } from '../interfaces/client.interface';
 
 @Injectable({
@@ -179,6 +181,37 @@ export class MeetingsService {
     return this.http.post<{ status: string; message: string }>(
       `${this.apiUrl}/meeting-summary/approve?summaryId=${summaryId}`,
       {}
+    );
+  }
+
+  updateMeetingSummaryActions(
+    summaryId: number
+  ): Observable<MeetingActionsResponse> {
+
+    return this.http.post<MeetingActionsResponse>(
+      `${this.apiUrl}/meeting-summary/update-actions`,
+      {},
+      {
+        params: {
+          summaryId: summaryId.toString()
+        }
+      }
+    );
+  }
+
+  confirmMeetingSummaryActions(
+    summaryId: number,
+    rmId: string,
+    confirmTokens: string[]
+  ): Observable<MeetingActionsConfirmResponse> {
+
+    return this.http.post<MeetingActionsConfirmResponse>(
+      `${this.apiUrl}/meeting-summary/confirm-actions`,
+      {
+        summaryId,
+        rmId,
+        confirmTokens
+      }
     );
   }
 

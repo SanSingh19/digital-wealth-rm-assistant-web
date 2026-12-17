@@ -97,6 +97,7 @@ export interface MeetingSummary {
   date: string;
   mainDiscussionPoints: string;
   clientQuestions: string;
+  actionItems: string;
 }
 
 
@@ -147,6 +148,7 @@ export interface ClientMeetingSummary {
   lastMeetingDate: string;
   mainDiscussionPoints: string[];
   clientQuestions: string[];
+  actionItems: string[];
   isApproved?: boolean | null;
   approvedDatetime?: string | null;
 }
@@ -227,4 +229,46 @@ export interface RecommendedFundCitation {
   action: string;
   priority: string;
   rationale: string;
+}
+
+export interface MeetingActionProposal {
+  actionIndex: number;
+  sourceText: string;
+  tool: string;
+  status: string;
+
+  proposal?: {
+    client_code?: string;
+    security_type?: string;
+    min?: number;
+    max?: number;
+    starts_at?: string;
+    title?: string;
+    platform?: string;
+  };
+
+  confirmToken?: string;
+  expiresInSeconds?: number;
+  missingFields?: string[];
+  error?: string;
+}
+
+export interface MeetingActionsResponse {
+  summaryId: number;
+  status: string;
+  message: string;
+  actions: MeetingActionProposal[];
+}
+
+export interface MeetingActionExecutionResult {
+  ok: boolean;
+  text: string;
+  result?: Record<string, unknown>;
+}
+
+export interface MeetingActionsConfirmResponse {
+  summaryId: number;
+  status: string;
+  message: string;
+  actions: MeetingActionExecutionResult[];
 }

@@ -31,11 +31,11 @@
   align-items: center;
   gap: 8px;
   transition: all 0.2s ease;
-  
+
   &:hover {
     color: rgb(75, 85, 99);
   }
-  
+
   svg {
     flex-shrink: 0;
   }
@@ -49,7 +49,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  
+
   svg {
     flex-shrink: 0;
   }
@@ -174,7 +174,7 @@
 .anim-up {
     animation: 0.45s ease-out both fadeInUp;
   }
-  
+
   /* Flexbox utilities */
   .flex {
     display: flex;
@@ -192,7 +192,7 @@
   .gap-2 {
     gap: 0.5rem;
   }
-  
+
   /* Card styles */
   .card {
     background-color: rgb(255 255 255 / var(--tw-bg-opacity));
@@ -212,7 +212,7 @@
     text-transform: uppercase;
     letter-spacing: 0.025em;
   }
-  
+
   /* Info row styles */
   .info-row {
     display: flex;
@@ -232,8 +232,8 @@
     color: rgb(31 41 55);
     line-height: 2;
   }
-  
-  
+
+
   /* Portfolio styles */
   .portfolio-value {
     font-size: 12px;
@@ -249,7 +249,7 @@
     gap: 1rem;
     align-items: flex-start;
   }
-  
+
   /* Legend styles */
   .legend {
     display: flex;
@@ -269,7 +269,7 @@
     height: 0.625rem;
     border-radius: 0.25rem;
   }
-  
+
   /* Table styles */
   .asset-table {
     width: 100%;
@@ -301,7 +301,7 @@
   .asset-table td:nth-child(4) {
     text-align: center;
   }
-  
+
   /* Utility classes */
   .sr-only {
     clip: rect(0, 0, 0, 0);
@@ -449,7 +449,7 @@
     transition-duration: 0.15s;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
-  
+
   .space-y-4 > :not([hidden]) ~ :not([hidden]) {
     --tw-space-y-reverse: 0;
     margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
@@ -468,11 +468,11 @@
   .border {
     border-width: 1px;
   }
-  
+
   .rounded-lg {
     border-radius: var(--radius);
   }
-  
+
   .gap-2 {
     gap: 0.5rem;
   }
@@ -485,7 +485,7 @@
   .mb-2 {
     margin-bottom: 0.5rem;
   }
-  
+
   .text-\[\#1a4a7a\] {
     --tw-text-opacity: 1;
     color: rgb(26 74 122 / var(--tw-text-opacity));
@@ -502,15 +502,15 @@
   .text-\[13px\] {
     font-size: 13px;
   }
-  
+
   .text-\[12px\] {
     font-size: 12px;
   }
-  
+
   .text-gray-800 {
     color: rgb(31 41 55);
   }
-  
+
   .text-gray-600 {
     --tw-text-opacity: 1;
     color: rgb(75 85 99);
@@ -525,7 +525,7 @@
     padding: 0;
     list-style: none;
   }
-  
+
   /* Combined utility class for card containers */
   .card-container {
     background-color: rgb(255 255 255 / var(--tw-bg-opacity));
@@ -534,4 +534,7 @@
     padding: 1rem;
   }
 
-  
+/* Reserve space for the upward-shifted summary */
+.meeting-content > app-summary-from-last-meeting {
+    margin-bottom: 299px;
+}

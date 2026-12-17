@@ -5,11 +5,22 @@
   font-family: inherit;
 }
 
+// .meeting-summary-box {
+//   width: 100%;
+//   box-sizing: border-box;
+//   padding: 0;
+//   background: ghostwhite;
+// }
+
 .meeting-summary-box {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 0;
-  background: ghostwhite;
+    height: auto;
+    overflow: visible;
+}
+
+.meeting-summary-box .card {
+    height: auto;
+    max-height: none;
+    overflow: visible;
 }
 
 .card-title-desc {
@@ -28,10 +39,12 @@
 }
 
 .card-heading-desc {
-  color: rgb(55 65 81);
-  line-height: 1.625rem;
-  font-size: 12px;
-  margin-bottom: 5px;
+    color: rgb(55 65 81);
+    line-height: 1.625rem;
+    font-size: 12px;
+    margin-bottom: 15px;
+    height: auto;
+    overflow-wrap: anywhere;
 }
 
 .card-heading-content-desc {
@@ -980,3 +993,219 @@
     animation: none;
   }
 }
+
+.update-actions-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 12px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    background-color: #3d66bd;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.update-actions-btn:hover:not(:disabled) {
+    background-color: #203b86;
+}
+
+.update-actions-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.update-actions-success {
+  color: #198754;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.update-actions-error {
+  color: #dc2626;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.meeting-actions-panel {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.meeting-actions-panel h4,
+.meeting-actions-results h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #1e3a5f;
+}
+
+.meeting-action-item {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.meeting-action-item p {
+  margin: 5px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.meeting-action-item label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.meeting-actions-results {
+  margin-top: 12px;
+  padding: 10px;
+}
+
+.action-success {
+  color: #198754;
+}
+
+.action-error {
+  color: #dc2626;
+}
+
+.actions-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.actions-popup {
+  width: 100%;
+  max-width: 650px;
+  max-height: calc(100dvh - 40px);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.actions-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.actions-popup-header h3 {
+  margin: 0;
+  font-size: 17px;
+  color: #1f2937;
+}
+
+.actions-popup-close {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.actions-popup-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 22px;
+}
+
+.meeting-action-item {
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.meeting-action-item p {
+  margin: 6px 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.meeting-action-item label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.actions-popup-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.cancel-actions-btn {
+  padding: 7px 15px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: white;
+  color: #374151;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.cancel-actions-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.meeting-actions-results {
+  margin-top: 14px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.action-success {
+  color: #198754;
+}
+
+.action-error {
+  color: #dc2626;
+}
+
+@media (max-width: 600px) {
+  .actions-popup-overlay {
+    padding: 12px;
+  }
+
+  .actions-popup {
+    max-height: calc(100dvh - 24px);
+  }
+}
+
+
